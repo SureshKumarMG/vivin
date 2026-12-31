@@ -1,6 +1,6 @@
-import { Link } from "react-router";
-import { designs } from "../../lib/data";
-import { DesignGrid } from "./designs";
+import { Link, useLoaderData } from "react-router";
+import { DesignGrid } from "../../components/designs/grid";
+import { getDesigns } from "../../lib/supabase/designs";
 
 const steps = [
   ["Choose a design", "Pick from the gallery or bring your own idea."],
@@ -8,7 +8,12 @@ const steps = [
   ["Trial and collect", "Try it on, we adjust the fit, and you take it home."],
 ];
 
+export async function loader() {
+  return { designs: await getDesigns() };
+}
+
 export default function Home() {
+  const { designs } = useLoaderData<typeof loader>();
   return (
     <>
       <section className="-mx-[5vw] -mt-10 bg-neutral-100 px-[5vw] py-24 dark:bg-neutral-900">

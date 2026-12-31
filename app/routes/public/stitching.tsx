@@ -1,12 +1,17 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useSearchParams } from "react-router";
-import { designs } from "../../lib/data";
+import { useLoaderData, useSearchParams } from "react-router";
 import { bookingSchema, type Booking } from "../../lib/schemas/booking";
+import { getDesigns } from "../../lib/supabase/designs";
 
 const field = "mt-1 w-full rounded border bg-transparent p-2";
 
+export async function loader() {
+  return { designs: await getDesigns() };
+}
+
 export default function Stitching() {
+  const { designs } = useLoaderData<typeof loader>();
   const [params] = useSearchParams();
   const { register, handleSubmit, reset, formState: { errors, isSubmitSuccessful } } = useForm<Booking>({
     resolver: zodResolver(bookingSchema),
