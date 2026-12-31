@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "vivin-store",
+  "main": "./workers/app.ts",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "not_found_handling": "404-page"
+  }
+}
