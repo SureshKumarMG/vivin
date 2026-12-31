@@ -13,3 +13,6 @@
 !.env.example
 .cloudflare/
 node_modules/
+
+.env*
+!.env.example
