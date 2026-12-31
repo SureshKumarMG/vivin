@@ -9,4 +9,5 @@ export default [
     route("academy", "routes/public/academy.tsx"),
     route("contact", "routes/public/contact.tsx"),
   ]),
+  route("admin", "routes/admin/layout.tsx", [index("routes/admin/designs.tsx")]),
 ] satisfies RouteConfig;
