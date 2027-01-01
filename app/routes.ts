@@ -12,5 +12,6 @@ export default [
     route("admin", "routes/admin/layout.tsx", [
     index("routes/admin/designs.tsx"),
     route("bookings", "routes/admin/bookings.tsx"),
+    route("settings", "routes/admin/settings.tsx"),
   ]),
 ] satisfies RouteConfig;

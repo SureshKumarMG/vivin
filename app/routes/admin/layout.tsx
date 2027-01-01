@@ -52,6 +52,7 @@ export default function AdminLayout() {
         <span className="mr-auto font-serif text-2xl text-brand">Vivin Fashion admin</span>
         <a href="/admin">Designs</a>
         <a href="/admin/bookings">Bookings</a>
+        <a href="/admin/settings">Settings</a>
         <a href="/">View site</a>
         <button onClick={() => supabase.auth.signOut()}>Log out</button>
       </header>
