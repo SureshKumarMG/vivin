@@ -50,6 +50,8 @@ export default function AdminLayout() {
     <QueryClientProvider client={queryClient}>
       <header className="flex items-center gap-4 border-b px-[5vw] py-4">
         <span className="mr-auto font-serif text-2xl text-brand">Vivin Fashion admin</span>
+        <a href="/admin">Designs</a>
+        <a href="/admin/bookings">Bookings</a>
         <a href="/">View site</a>
         <button onClick={() => supabase.auth.signOut()}>Log out</button>
       </header>
